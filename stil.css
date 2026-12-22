@@ -40,6 +40,7 @@ svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:rou
 .kort{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:26px;background:var(--kort);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
 .kort.neste{transform:scale(.95);background:#19344a}
 .front{flex:1;display:flex;flex-direction:column;padding:26px 24px;overflow:auto;cursor:pointer}
+.front>*{flex:none}
 .front p{font:600 25px/1.36 var(--rund);margin:auto 0;padding:20px 0;overflow-wrap:break-word}
 .bok{color:var(--lys);font-weight:600;font-size:16px}
 .eks{font-size:14px;color:var(--nei);margin-top:3px}
@@ -74,5 +75,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .kilde .z,#arkZ .z{width:44px;min-height:44px;padding:0;text-align:center;font:600 25px/1 var(--rund);color:var(--lys)}
 #arkZ{display:flex}#hank{gap:10px}
-/* iOS regner ikke med statuslinjen i høyden når appen åpnes fra hjemskjermen */
-@media(display-mode:standalone){#okt,#ark{bottom:auto;height:100vh}#okt{padding-top:calc(var(--st) + 12px)}}
+@media(display-mode:standalone){#okt{padding-top:calc(var(--st) + 12px)}}
+/* Knappene krymper aldri. Er skjermen lav, kan hele økten blas nedover. */
+nav,#valg{flex:none}
+@media(max-height:640px){#okt{overflow-y:auto}#scene{flex:1 0 430px}}

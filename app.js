@@ -188,6 +188,15 @@ $("arkX").onclick=$("slor").onclick=lukkArk;
  h.addEventListener("pointerup",e=>{if(y===null)return;const d=e.clientY-y;y=null;if(d>110)lukkArk();else p.style.transform=""});
  h.addEventListener("pointercancel",()=>{y=null;p.style.transform=""})}
 
+/* iOS kan vise hjemskjerm-apper lavere enn skjermen. Da ligger bunnen allerede over hjemindikatoren,
+   og den ekstra plassen nederst trengs ikke. Mål den synlige høyden, og aldri bruk mer enn den. */
+function hoyde(){
+  const app=navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;
+  const mangler=screen.height-innerHeight;
+  document.documentElement.style.setProperty("--sb",app&&innerHeight>innerWidth&&mangler>=30?"0px":"env(safe-area-inset-bottom,0px)");
+}
+hoyde();addEventListener("resize",hoyde);
+
 $("idag").onclick=()=>start(idag());$("repeter").onclick=()=>start(null);$("lukk").onclick=hjem;
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("ark").hidden)lukkArk();else if(O)hjem()}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!O&&vistDag!==idag())hjem()});
