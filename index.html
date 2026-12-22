@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Dagens tre</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e2130">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dagens tre">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" href="ikon-192.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="hjem" class="view">
+  <header><h1>Dagens tre</h1><p id="dato"></p></header>
+  <button id="idag"><span class="stable" aria-hidden="true"></span><span class="t"><b id="idagT"></b><span id="idagS"></span></span></button>
+  <button id="repeter" hidden><b>Repeter</b><span id="repS"></span></button>
+  <section><h2>Tidligere sett</h2><div id="logg"></div></section>
+</main>
+<main id="okt" class="view" hidden>
+  <nav><button id="lukk" aria-label="Tilbake til forsiden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="oktT"></span><div id="steg"></div></nav>
+  <div id="scene"></div>
+  <div id="valg"></div>
+  <p id="si" class="sr" aria-live="polite"></p>
+</main>
+<div id="ark" hidden><div id="slor"></div>
+  <div id="panel" role="dialog" aria-modal="true" aria-label="Metodeboka">
+    <div id="hank"><i></i><span id="arkT"></span><a id="ut" target="_blank" rel="noopener noreferrer">Åpne i Safari</a><button id="arkX">Lukk</button></div>
+    <div id="arkF"></div></div></div>
+<script src="sporsmal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
