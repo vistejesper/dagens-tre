@@ -105,15 +105,33 @@ function knapper(k){
   const r=O.s.res[k._q.id];
   [["n","Kunne ikke"],["y","Kunne"]].forEach(([x,t])=>{const b=el("button",x,t);b.setAttribute("aria-pressed",r===x);b.onclick=()=>kast(k,x);v.append(b)});
 }
+/* Noen metodeboksider er bredere enn skjermen. Safari zoomer da ut selv, men ikke for innebygde sider.
+   Derfor gis rammen sidens egen bredde og krympes til kortet. Valgt bredde huskes per side. */
+const bredde=q=>{const z=(S.zoom||{})[q.url];return z!=null?z:q.bredde||0};
+const obs=window.ResizeObserver?new ResizeObserver(l=>l.forEach(e=>{const i=e.target.querySelector("iframe");if(i&&i._q)skaler(i)})):null;
+function skaler(i){
+  const p=i.parentElement;if(!p)return;const w=p.clientWidth,h=p.clientHeight,v=Math.max(w,bredde(i._q)),f=w/v;
+  i.style.cssText=f>.995?"":"width:"+v+"px;height:"+h/f+"px;transform-origin:0 0;transform:scale("+f+")";
+}
+function tilpass(i,q){i._q=q;requestAnimationFrame(()=>{if(i.parentElement){skaler(i);if(obs)obs.observe(i.parentElement)}})}
+function zoom(q,ut){
+  const i=[...document.querySelectorAll("iframe")].filter(x=>x._q===q).pop();if(!i)return;
+  const w=i.parentElement.clientWidth,v=Math.max(w,bredde(q)),n=ut?Math.min(v*1.2,w*2.5):v/1.2;
+  (S.zoom=S.zoom||{})[q.url]=n<w*1.05?0:Math.round(n);lagre();
+  document.querySelectorAll("iframe").forEach(x=>{if(x._q===q)skaler(x)});
+}
+function zoomknapper(q){
+  return [["−","Mindre tekst, vis mer av bredden",true],["+","Større tekst",false]].map(([t,l,ut])=>{const b=el("button","z",t);b.setAttribute("aria-label",l);b.onclick=()=>zoom(q,ut);return b});
+}
 function ramme(q){
   const r=document.createDocumentFragment(),m=el("div","beskjed",navigator.onLine===false?"Du er uten nett. Metodeboksiden vises når du er tilkoblet igjen.":"Henter metodeboksiden …");r.append(m);
-  if(navigator.onLine!==false){const i=el("iframe");i.title="Metodeboka: "+q.tema;i.referrerPolicy="no-referrer";i.onload=()=>m.remove();i.src=q.url;r.append(i)}
+  if(navigator.onLine!==false){const i=el("iframe");i.title="Metodeboka: "+q.tema;i.referrerPolicy="no-referrer";i.onload=()=>m.remove();i.src=q.url;r.append(i);tilpass(i,q)}
   return r;
 }
 function bakside(k){
   const q=k._q,a=el("div","svar"),d=el("details"),b=el("div","kilde"),r=el("div","ramme"),x=el("button","","Større");
   a.append(el("p","",q.svar));d.append(el("summary","","Se spørsmålet"),document.createTextNode(q.sporsmal));a.append(d);
-  b.append(el("span","","Metodeboka: "+q.tema),x);x.setAttribute("aria-label","Åpne metodeboksiden i stort vindu");x.onclick=()=>aapneArk(q);
+  b.append(el("span","",q.tema),...zoomknapper(q),x);x.setAttribute("aria-label","Åpne metodeboksiden i stort vindu");x.onclick=()=>aapneArk(q);
   r.append(ramme(q));k.replaceChildren(a,b,r,el("div","merke y","Kunne"),el("div","merke n","Kunne ikke"));
 }
 async function snu(k){
@@ -161,7 +179,7 @@ function ferdig(){
 
 /* metodeboka i stort vindu */
 let forFokus;
-function aapneArk(q){forFokus=document.activeElement;$("arkT").textContent=q.tema;$("ut").href=q.url;$("arkF").replaceChildren(ramme(q));$("ark").hidden=false;$("okt").inert=true;$("arkX").focus({preventScroll:true})}
+function aapneArk(q){forFokus=document.activeElement;$("arkT").textContent=q.tema;$("arkZ").replaceChildren(...zoomknapper(q));$("ut").href=q.url;$("arkF").replaceChildren(ramme(q));$("ark").hidden=false;$("okt").inert=true;$("arkX").focus({preventScroll:true})}
 function lukkArk(){$("ark").hidden=true;$("okt").inert=false;$("arkF").replaceChildren();$("panel").style.transform="";if(forFokus)forFokus.focus({preventScroll:true})}
 $("arkX").onclick=$("slor").onclick=lukkArk;
 {let y=null;const h=$("hank"),p=$("panel");
